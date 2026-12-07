@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سُلّم القدرات الكمي</title>
+<meta name="claude:search" content="منصة تعليمية عربية للتهيئة للقسم الكمي في اختبار القدرات العامة. فيها موضوعان: النسبة والتناسب والنسبة المئوية، وأسئلة المقارنة. يتنقل الطالب بين خطوات أكتشف وأشاهد وأتعلّم وأتدرّب، ويشاهد فيديو شرح وحلولًا متحركة خطوة بخطوة ويستعمل مخططات تفاعلية، ثم يحل نشاطًا واختبارًا بمؤقت في وضع محاكاة أو تدريب، تُسحب أسئلته عشوائيًا من بنك بثلاثة مستويات، وتظهر نتيجته لكل هدف ولكل مستوى. التصميم من اليمين إلى اليسار بلون نيلي عميق ورسم سُلّم يعرض تقدّم الطالب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<noscript><style>.view,.pane,.reveal{display:block!important}.timer{display:none!important}</style></noscript>
+<style>
+/* VOICE: مدرّب هادئ واثق، جمل قصيرة وتعليمات مباشرة لطالب ثانوي.
+   IDEA: سُلّم صاعد؛ كل درجة خطوة تعلّم حتى راية الاختبار، وتضيء الدرجة حين يجتازها الطالب.
+   PICTURE: درجات سُلّم بأسماء الخطوات تنتهي براية، في شريط نيلي يملأ العرض.
+   COLOUR and TYPE: نيلي عميق مهيمن، سماوي باهت للدعم، برتقالي محروق حاد للتنبيه؛ خط Readex Pro.
+   LAYOUT: شريط علوي، ثم بطاقات الأهداف والمسار، وكل صفحة موضوع بتبويبات خطوات. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#11121d);--ink:light-dark(#16172b,#eceefe);--muted:light-dark(#55597a,#a9adcb);
+--band:light-dark(#2f2fa2,#1d1f61);--brand:light-dark(#2f2fa2,#9599ff);--soft:light-dark(#eef0ff,#1b1d36);
+--line:light-dark(#dadcf0,#2e3154);--acc:light-dark(#c2410c,#ff8a63);--accbg:#c2410c;
+--ok:light-dark(#0d7a4c,#5ad8a0);--okbg:light-dark(#e3f6ec,#123326);--bad:light-dark(#bf322a,#ff8f86);--badbg:light-dark(#fdeceb,#3a1a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+a{color:var(--brand)}
+h1,h2,h3{line-height:1.25;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+h1:focus{outline:none}
+p{margin:0 0 1em;max-width:68ch}
+ol{list-style-type:arabic-indic}
+.skip{position:absolute;inset-inline-start:12px;top:-80px;z-index:10;background:var(--accbg);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip:focus{top:10px;outline:3px solid var(--ink);outline-offset:2px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;max-width:1180px;margin:0 auto;padding:10px max(5vw,16px)}
+.logo{font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo b{color:var(--acc)}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+nav a{flex:none;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--muted);font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a.on{background:var(--soft);color:var(--brand);font-weight:600}
+.hero{background:var(--band);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero p{color:#dfe1ff;font-size:17px}
+.hero svg{width:100%;height:auto;display:block}
+.hero .prog{margin-top:16px;color:#dfe1ff;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:12px;border:0;font:600 16px "Readex Pro",sans-serif;cursor:pointer;text-decoration:none;background:var(--accbg);color:#fff}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--line)}
+.hero .btn.ghost{color:#fff;border-color:#8b8de0}
+.btn:focus-visible,nav a:focus-visible,.opt:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible,.seg button:focus-visible,.pane:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero .btn:focus-visible{outline-color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
+.card.soft{background:var(--soft);border-color:transparent}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--brand);font-weight:600;margin-bottom:8px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;padding:0;list-style:none}
+.steps li{counter-increment:s;padding:16px;border-radius:14px;background:var(--soft)}
+.steps li::before{content:counter(s,arabic-indic);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--band);color:#fff;font-weight:700;margin-bottom:8px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.seg button{border:0;background:none;padding:10px 18px;min-height:44px;font:600 16px "Readex Pro",sans-serif;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--band);color:#fff}
+.view{display:none}.view.on{display:block}
+.crumb{color:var(--muted);font-size:14px;margin-bottom:6px}
+.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:2px solid var(--line);margin:20px 0}
+.tab{flex:none;background:none;border:0;padding:12px 18px;font:600 16px "Readex Pro",sans-serif;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;min-height:44px}
+.tab[aria-selected=true]{color:var(--brand);border-color:var(--acc)}
+.pane{display:none}.pane.on{display:block}
+.q{border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.q .stem{font-weight:600;font-size:17px;margin-bottom:12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+.opt{min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px "Readex Pro",sans-serif;cursor:pointer;text-align:start}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok);font-weight:600}
+.opt.ok::after{content:" ✓ الإجابة الصحيحة"}
+.opt.no{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.opt.no::after{content:" ✗ اختيارك"}
+.opt.pick{border-color:var(--brand);background:var(--soft);color:var(--brand);font-weight:600}
+.opt.pick::after{content:" ← اختيارك"}
+.q .lv{float:inline-end;margin:0 0 6px 8px}
+.video{margin-bottom:24px}
+.vbox{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--band);margin:12px 0}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vbox a{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:600;text-align:center;padding:16px}
+.vbox a::before{content:"";width:72px;height:72px;border-radius:50%;background:#c2410c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l9 6-9 6z' fill='%23fff'/%3E%3C/svg%3E") center/38px no-repeat}
+.vbox a:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px}
+.fb:empty{display:none}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.no{background:var(--badbg);color:var(--bad)}
+.fb span{color:var(--ink)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1.5px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px;text-align:center}
+.cmp div{padding:10px 8px}.cmp div+div{border-inline-start:1.5px solid var(--line)}
+.cmp small{display:block;color:var(--muted);font-size:13px}.cmp b{font-size:19px}
+.formula{font-size:20px;font-weight:600;background:var(--soft);border-radius:12px;padding:12px 16px;display:inline-block}
+.reveal{display:none;margin-top:12px}.reveal.on{display:block}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:16px}
+.ctrl label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+input[inputmode],select{min-height:44px;font:16px "Readex Pro",sans-serif;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input[inputmode]{width:110px}
+input[type=range]{width:min(100%,360px);accent-color:var(--acc);min-height:44px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--brand);margin:0}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:600}
+.bars{display:flex;height:64px;border-radius:12px;overflow:hidden;gap:3px}
+.bars div{display:grid;place-items:center;color:#fff;font-weight:700;transition:flex-grow .4s}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:15px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+.parts{display:flex;gap:3px;margin-top:10px}.parts span{flex:1;height:16px;border-radius:4px}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:12px 0}
+.lab .card{text-align:center}.lab .v{font-size:clamp(28px,5vw,40px);font-weight:700;color:var(--brand);direction:ltr}
+.verdict{font-size:18px;font-weight:600;padding:12px 16px;border-radius:12px;background:var(--soft)}
+.seen{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.seen span{padding:4px 12px;border-radius:99px;border:1.5px solid var(--line);color:var(--muted);font-size:14px}
+.seen span.on{border-color:var(--acc);color:var(--acc);font-weight:600}
+.player{margin-top:24px}
+.player .prob{font-weight:600;font-size:17px}
+.player ol{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.player li{padding:12px 14px;border-radius:12px;background:var(--soft);opacity:.3;transition:opacity .4s}
+.player li.on{opacity:1}.player li.cur{box-shadow:inset 0 0 0 2px var(--acc)}
+.player li b{color:var(--brand)}
+.timer{position:sticky;top:var(--hh,64px);z-index:4;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:16px}
+.timer .t{font-size:24px;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
+.timer.low .t{color:var(--bad)}
+.timer .tb{height:6px;background:var(--soft);border-radius:99px;overflow:hidden;flex-basis:100%}
+.timer .tb div{height:100%;background:var(--brand);transition:width 1s linear}
+.timer.low .tb div{background:var(--bad)}
+.score{font-size:clamp(36px,6vw,56px);font-weight:700;color:var(--brand);line-height:1}
+.meter{height:12px;background:var(--soft);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.meter div{height:100%;background:var(--brand);border-radius:99px;transition:width .5s}
+table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:14px}
+td.n,th.n{text-align:end;white-space:nowrap}
+td.hl,th.hl{background:var(--soft);color:var(--brand)}
+.blank{display:inline-block;min-width:180px;border-bottom:1.5px dashed var(--muted);color:var(--muted);font-size:14px}
+.next{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.note{font-size:14px;color:var(--muted)}
+ul.fix{margin:0;padding-inline-start:20px}ul.fix li{margin-bottom:6px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.bar{flex-wrap:wrap;gap:4px}nav{flex-basis:100%}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes rise{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.hero .st{animation:rise .6s both}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<a class="skip" href="#" id="skip">تخطَّ إلى المحتوى</a>
+<header><div class="bar">
+  <a class="logo" href="#home">سُلّم <b>القدرات</b></a>
+  <nav id="nav" aria-label="أقسام المنصة">
+    <a href="#home">الرئيسية</a>
+    <a href="#ratio">النسبة والتناسب</a>
+    <a href="#compare">أسئلة المقارنة</a>
+    <a href="#activity">النشاط</a>
+    <a href="#quiz">الاختبار</a>
+    <a href="#refs">المراجع</a>
+    <a href="#about">عن المشروع</a>
+  </nav>
+</div></header>
+<noscript><p class="band" style="background:var(--soft);margin:0">المتصفح أوقف تشغيل جافاسكربت، فتظهر الصفحات كلها متتابعة، ولا تعمل الأسئلة والمخططات التفاعلية والمؤقت.</p></noscript>
+
+<main id="main">
+<!-- ============ الرئيسية ============ -->
+<section class="view" id="v-home">
+  <div class="band hero"><div class="wrap">
+    <div>
+      <h1>اصعد في القسم الكمي من اختبار القدرات خطوة خطوة</h1>
+      <p>منصة قصيرة لطلاب المرحلة الثانوية المقبلين على اختبار القدرات العامة. تركّز على مهارتين من القسم الكمي: النسبة والتناسب والنسبة المئوية، ثم أسئلة المقارنة بين قيمتين. كل ذلك بلا آلة حاسبة وبمؤقت، كما في الاختبار.</p>
+      <div class="row"><a class="btn" href="#ratio">ابدأ من الدرجة الأولى</a><a class="btn ghost" href="#quiz">اختبر نفسك مباشرة</a></div>
+      <p class="prog" id="lprog"></p>
+    </div>
+    <svg viewBox="0 0 400 300" role="img" id="ladder" aria-label="سُلّم تقدّمك">
+      <defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#ffffff" stop-opacity=".06"/></linearGradient></defs>
+      <ellipse cx="200" cy="284" rx="190" ry="10" fill="#000" opacity=".18"/>
+      <g class="st" style="animation-delay:.05s"><rect class="sr" x="300" y="220" width="90" height="62" rx="6" fill="url(#g)"/><rect x="300" y="220" width="90" height="5" rx="2" fill="#fff" opacity=".5"/><text x="345" y="256" fill="#fff" font-size="16" font-weight="600" text-anchor="middle">أكتشف</text></g>
+      <g class="st" style="animation-delay:.15s"><rect class="sr" x="208" y="170" width="90" height="112" rx="6" fill="url(#g)"/><rect x="208" y="170" width="90" height="5" rx="2" fill="#fff" opacity=".5"/><text x="253" y="206" fill="#fff" font-size="16" font-weight="600" text-anchor="middle">أتعلّم</text></g>
+      <g class="st" style="animation-delay:.25s"><rect class="sr" x="116" y="120" width="90" height="162" rx="6" fill="url(#g)"/><rect x="116" y="120" width="90" height="5" rx="2" fill="#fff" opacity=".5"/><text x="161" y="156" fill="#fff" font-size="16" font-weight="600" text-anchor="middle">أتدرّب</text></g>
+      <g class="st" style="animation-delay:.35s"><rect class="sr" x="24" y="70" width="90" height="212" rx="6" fill="url(#g)"/><rect x="24" y="70" width="90" height="5" rx="2" fill="#fff" opacity=".6"/><text x="69" y="106" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">أختبر</text></g>
+      <g class="st" style="animation-delay:.5s"><rect x="66" y="14" width="4" height="56" fill="#fff"/><path d="M70 16 L110 26 L70 38 Z" fill="#ffd2c2"/></g>
+    </svg>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>لمن هذه المنصة؟ وما المشكلة؟</h2>
+    <div class="grid">
+      <div class="card soft"><span class="tag">الفئة المستهدفة</span><p>طلاب وطالبات الصفين الثاني والثالث الثانوي، وخريجو الثانوية المقبلون على اختبار القدرات العامة.</p></div>
+      <div class="card soft"><span class="tag">الحاجة التعليمية</span><p>الحساب أكبر مجالات القسم الكمي وزنًا، والنسبة والتناسب من أكثر مفاهيمه تكرارًا. وأسئلة المقارنة صيغة جديدة على الطالب لا تشبه أسئلة المدرسة، فيخطئ فيها حين يختار «المعطيات غير كافية» أو يتجنبها في غير موضعها. والاختبار موقوت، فلا يكفي أن يعرف الطالب الحل، بل عليه أن يصل إليه بسرعة.</p></div>
+    </div>
+
+    <h2 style="margin-top:36px">أهداف التعلّم</h2>
+    <p>بعد إنهاء المنصة يُتوقع منك أن:</p>
+    <div class="grid">
+      <div class="card"><span class="tag">الهدف 1</span><h3>تحلّ مسائل النسبة والتناسب الطردي والعكسي والنسبة المئوية دون آلة حاسبة</h3><p>بإجابة صحيحة عن 4 أسئلة على الأقل من 5 في الاختبار، في حدود دقيقة لكل سؤال.</p></div>
+      <div class="card"><span class="tag">الهدف 2</span><h3>تقارن بين قيمتين وتختار الحكم الصحيح من الخيارات الأربعة</h3><p>بما فيها «المعطيات غير كافية»، بإجابة صحيحة عن 4 أسئلة على الأقل من 5 في الاختبار، في حدود دقيقة لكل سؤال.</p></div>
+    </div>
+
+    <h2 style="margin-top:36px">اختر مسارك</h2>
+    <p>وزن القسم الكمي يختلف بين المسارين، فاختر مسارك لتعرف أولويتك.</p>
+    <div class="seg" role="group" aria-label="المسار"><button type="button" data-tr="sci" aria-pressed="true">العلمي</button><button type="button" data-tr="lit" aria-pressed="false">النظري</button></div>
+    <div class="card soft" id="trinfo" aria-live="polite"></div>
+    <div class="scroll" style="margin-top:16px">
+    <table id="wtable">
+      <caption class="note" style="text-align:start;caption-side:bottom;padding-top:8px">نِسب مجالات القسم الكمي من الاختبار كما وردت في الدليل الإرشادي لاختبار القدرات العامة.</caption>
+      <thead><tr><th>المجال</th><th class="n" data-c="sci">التخصص العلمي</th><th class="n" data-c="lit">التخصص النظري</th></tr></thead>
+      <tbody>
+        <tr><td><b>الحساب</b> (ومنه النسبة والتناسب والنسبة المئوية)</td><td class="n" data-c="sci"><b>23%</b></td><td class="n" data-c="lit"><b>13%</b></td></tr>
+        <tr><td>الهندسة</td><td class="n" data-c="sci">10%</td><td class="n" data-c="lit">8%</td></tr>
+        <tr><td>تفسير البيانات</td><td class="n" data-c="sci">8%</td><td class="n" data-c="lit">4%</td></tr>
+        <tr><td>الجبر</td><td class="n" data-c="sci">4%</td><td class="n" data-c="lit">لا يوجد</td></tr>
+        <tr><td><b>مجموع القسم الكمي</b></td><td class="n" data-c="sci"><b>45%</b></td><td class="n" data-c="lit"><b>25%</b></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 style="margin-top:36px">طريقة الاستخدام</h2>
+    <ol class="steps">
+      <li><b>اختر موضوعًا</b><br>ابدأ بالنسبة والتناسب، ثم انتقل إلى أسئلة المقارنة.</li>
+      <li><b>اتبع التبويبات</b><br>أكتشف ثم أشاهد ثم أتعلّم ثم أتدرّب، بالترتيب. في التدريب لك أكثر من محاولة.</li>
+      <li><b>طبّق في النشاط</b><br>احكم على مقارنات سريعة، وأكمل تناسبات ناقصة.</li>
+      <li><b>اختبر نفسك بمؤقت</b><br>أسئلة جديدة في كل مرة، ونتيجة لكل هدف تُحفظ لتقارن بها محاولتك القادمة.</li>
+    </ol>
+  </div></div>
+</section>
+
+<!-- ============ الموضوع 1 ============ -->
+<section class="view" id="v-ratio"><div class="band"><div class="wrap">
+  <div class="crumb">مجال الحساب · الموضوع 1 من 2 · يخدم الهدف 1</div>
+  <h1>النسبة والتناسب والنسبة المئوية</h1>
+  <div class="tabs" role="tablist" aria-label="خطوات الموضوع الأول">
+    <button class="tab" role="tab" data-p="a1">أكتشف</button><button class="tab" role="tab" data-p="a2">أشاهد</button><button class="tab" role="tab" data-p="a3">أتعلّم</button><button class="tab" role="tab" data-p="a4">أتدرّب</button>
+  </div>
+  <div class="pane" id="a1">
+    <div class="card soft"><h3>موقف من المطبخ</h3>
+      <p>وصفة عصير تحتاج كوبين من البرتقال لكل 3 أكواب ماء. أردت أن تحضّر كمية أكبر باستعمال 6 أكواب برتقال. كم كوب ماء تحتاج؟</p>
+      <p>فكّر قبل أن تضغط: هل تضيف العدد نفسه، أم تضرب في العدد نفسه؟</p>
+      <button class="btn ghost" data-reveal="r1">أظهر الحل</button>
+      <div class="reveal" id="r1" aria-live="polite"><p><b>9 أكواب.</b> البرتقال تضاعف 3 مرات (من 2 إلى 6)، فيجب أن يتضاعف الماء 3 مرات أيضًا (من 3 إلى 9). هذا هو <b>التناسب</b>: تبقى النسبة بين الكميتين ثابتة. ولو أضفت 4 أكواب ماء لأن البرتقال زاد 4، لتغيّر طعم العصير.</p></div>
+    </div>
+  </div>
+  <div class="pane" id="a2">
+    <div class="card video" data-yt="hX83ZwaNU8w">
+      <h3>فيديو شرح: مسائل النسبة والتناسب في القدرات</h3>
+      <p class="note" style="margin:0">من قناة الأستاذ إيهاب عزت على يوتيوب. شاهده، ثم جرّب المخطط والحل المتحرك أسفله.</p>
+      <div class="vbox"></div>
+      <a class="btn ghost" href="https://www.youtube.com/watch?v=hX83ZwaNU8w" target="_blank" rel="noopener">افتح الفيديو على يوتيوب</a>
+    </div>
+    <h3>مخطط تفاعلي: تقسيم كمية بنسبة</h3>
+    <p>غيّر الأرقام، وراقب كيف ينقسم المجموع إلى أجزاء متساوية ثم يتوزّع على الطرفين.</p>
+    <div class="ctrl">
+      <label>النسبة: الطرف الأول<input type="text" inputmode="numeric" id="ra" value="٢"></label>
+      <label>الطرف الثاني<input type="text" inputmode="numeric" id="rb" value="٣"></label>
+      <label>المجموع<input type="text" inputmode="numeric" id="rt" value="٦٠"></label>
+    </div>
+    <div class="bars" id="bars" aria-hidden="true"></div>
+    <div class="parts" id="parts" aria-hidden="true"></div>
+    <div class="legend" id="legend"></div>
+    <p style="margin-top:14px" id="explain" aria-live="polite"></p>
+    <div class="card player" data-player>
+      <h3>شاهد الحل خطوة بخطوة</h3>
+      <p class="prob">قسّم 72 بين شخصين بنسبة 3 : 5.</p>
+      <button class="btn" type="button" data-play>شغّل الحل</button>
+      <ol aria-live="polite">
+        <li>اجمع أجزاء النسبة: 3 + 5 = <b>8 أجزاء</b>.</li>
+        <li>قيمة الجزء الواحد: 72 ÷ 8 = <b>9</b>.</li>
+        <li>نصيب الأول: 3 × 9 = <b>27</b>.</li>
+        <li>نصيب الثاني: 5 × 9 = <b>45</b>.</li>
+        <li>تحقّق: 27 + 45 = 72، إذن الحل صحيح.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="pane" id="a3">
+    <div class="grid">
+      <div class="card"><h3>النسبة</h3><p>مقارنة بين كميتين بالقسمة، وتُكتب أ : ب أو في صورة كسر. مثال: 12 : 18 تُبسّط بالقسمة على 6 فتصبح 2 : 3.</p></div>
+      <div class="card"><h3>التناسب والضرب التبادلي</h3><p>التناسب تساوي نسبتين. إذا كان أ/ب = ج/د فإن:</p><div class="formula">أ × د = ب × ج</div></div>
+      <div class="card"><h3>التناسب الطردي</h3><p>تزيد الكميتان معًا بالمعدل نفسه، مثل عدد الكتب وثمنها. الحل: اضرب في العامل نفسه، أو استعمل الضرب التبادلي.</p></div>
+      <div class="card"><h3>التناسب العكسي</h3><p>تزيد إحدى الكميتين فتنقص الأخرى، وحاصل ضربهما ثابت. مثال: 4 عمال ينجزون عملًا في 6 أيام، فـ 8 عمال ينجزونه في 4 × 6 ÷ 8 = 3 أيام.</p></div>
+      <div class="card"><h3>تقسيم كمية بنسبة</h3><p>اجمع أجزاء النسبة، ثم اقسم المجموع عليها لتعرف قيمة الجزء الواحد، ثم اضرب. 60 بنسبة 2 : 3 → الجزء = 60 ÷ 5 = 12 → النصيبان 24 و 36.</p></div>
+      <div class="card"><h3>النسبة المئوية</h3><p>أ% من ب = أ × ب ÷ 100. الخصم 20% يعني أنك تدفع 80% من السعر. والربح 25% يعني أن سعر البيع 125% من سعر الشراء. ونسبة الزيادة تُحسب دائمًا من القيمة الأصلية.</p></div>
+      <div class="card"><h3>مقياس الرسم</h3><p>المقياس 1 : 50000 يعني أن 1 سم على الخريطة يساوي 50000 سم في الحقيقة، أي نصف كيلومتر.</p></div>
+      <div class="card soft"><h3>حيل للحساب الذهني</h3><p>10% من أي عدد: انقل الفاصلة خانة واحدة. و 5% نصف الـ 10%. و 25% ربع العدد. وتذكّر أن أ% من ب = ب% من أ، فـ 8% من 50 هي نفسها 50% من 8 = 4.</p></div>
+      <div class="card soft"><h3>قبل أن تحسب</h3><p>اسأل نفسك: هل يجب أن يكبر الناتج أم يصغر؟ هذا السؤال وحده يستبعد خيارين في أغلب الأحيان.</p></div>
+    </div>
+  </div>
+  <div class="pane" id="a4"><p class="note">لك أكثر من محاولة في كل سؤال، ويظهر لك تلميح بعد كل خطأ.</p><div id="prac-ratio"></div></div>
+  <div class="next"><a class="btn ghost" href="#home">→ الرئيسية</a><a class="btn" href="#compare">الموضوع التالي: أسئلة المقارنة ←</a></div>
+</div></div></section>
+
+<!-- ============ الموضوع 2 ============ -->
+<section class="view" id="v-compare"><div class="band"><div class="wrap">
+  <div class="crumb">صيغة أسئلة القسم الكمي · الموضوع 2 من 2 · يخدم الهدف 2</div>
+  <h1>أسئلة المقارنة</h1>
+  <div class="tabs" role="tablist" aria-label="خطوات الموضوع الثاني">
+    <button class="tab" role="tab" data-p="c1">أكتشف</button><button class="tab" role="tab" data-p="c2">أشاهد</button><button class="tab" role="tab" data-p="c3">أتعلّم</button><button class="tab" role="tab" data-p="c4">أتدرّب</button>
+  </div>
+  <div class="pane" id="c1">
+    <div class="card soft"><h3>أيهما أكبر؟</h3>
+      <p>إذا كان س عددًا موجبًا، فقارن بين:</p>
+      <div class="cmp" style="max-width:420px"><div><small>القيمة الأولى</small><b>س</b></div><div><small>القيمة الثانية</small><b>س<sup>2</sup></b></div></div>
+      <p>كثير من الطلاب يجيب فورًا: «المربع أكبر دائمًا». جرّب س = 2، ثم جرّب س = ½.</p>
+      <button class="btn ghost" data-reveal="r2">أظهر الحل</button>
+      <div class="reveal" id="r2" aria-live="polite"><p>عندما س = 2 تكون س<sup>2</sup> = 4، <b>فالثانية أكبر</b>. وعندما س = ½ تكون س<sup>2</sup> = ¼، <b>فالأولى أكبر</b>. ظهرت نتيجتان مختلفتان، إذن الإجابة الصحيحة: <b>المعطيات غير كافية</b>. هذا هو جوهر أسئلة المقارنة: لا تحكم قبل أن تجرّب أنواعًا مختلفة من الأعداد.</p></div>
+    </div>
+  </div>
+  <div class="pane" id="c2">
+    <div class="card video" data-yt="YE7qI85dW9Q">
+      <h3>فيديو شرح: أسئلة المقارنة في اختبار القدرات</h3>
+      <p class="note" style="margin:0">من قناة نادي القدرات على يوتيوب. شاهده، ثم تابع الحل المتحرك والمختبر أسفله.</p>
+      <div class="vbox"></div>
+      <a class="btn ghost" href="https://www.youtube.com/watch?v=YE7qI85dW9Q" target="_blank" rel="noopener">افتح الفيديو على يوتيوب</a>
+    </div>
+    <div class="card player" data-player style="margin-top:0">
+      <h3>شاهد الحل خطوة بخطوة</h3>
+      <p class="prob">إذا كان س عددًا حقيقيًا، فقارن بين: 3س و س + 4.</p>
+      <button class="btn" type="button" data-play>شغّل الحل</button>
+      <ol aria-live="polite">
+        <li>في القيمتين متغير، فلا تحكم قبل أن تجرّب أكثر من قيمة.</li>
+        <li>جرّب س = 0: الأولى 0 والثانية 4، إذن <b>الثانية أكبر</b>.</li>
+        <li>جرّب س = 5: الأولى 15 والثانية 9، إذن <b>الأولى أكبر</b>.</li>
+        <li>ظهر حكمان مختلفان، فالحكم يتغير بحسب قيمة س.</li>
+        <li>الإجابة: <b>د) المعطيات غير كافية</b>.</li>
+      </ol>
+    </div>
+    <h3 style="margin-top:28px">مختبر المقارنة</h3>
+    <p>اختر مقارنة، ثم حرّك المؤشر لتغيير قيمة س. يسجّل المختبر كل حكم يظهر لك؛ فإذا ظهر حكمان مختلفان، فالإجابة «المعطيات غير كافية».</p>
+    <div class="ctrl">
+      <label>المقارنة<select id="lsel"></select></label>
+      <label>قيمة س: <b id="lx" style="direction:ltr;display:inline-block"></b><input type="range" id="lr" min="-3" max="3" step="0.5" value="2" aria-label="قيمة س"></label>
+    </div>
+    <div class="lab">
+      <div class="card"><small class="note">القيمة الأولى: <span id="la"></span></small><div class="v" id="lva"></div></div>
+      <div class="card"><small class="note">القيمة الثانية: <span id="lb"></span></small><div class="v" id="lvb"></div></div>
+    </div>
+    <div class="verdict" id="lver" aria-live="polite"></div>
+    <div class="seen" id="lseen"></div>
+    <p style="margin-top:12px" id="lconc" aria-live="polite"></p>
+  </div>
+  <div class="pane" id="c3">
+    <div class="grid">
+      <div class="card"><h3>شكل السؤال</h3><p>قيمتان: الأولى في الجهة اليمنى والثانية في اليسرى، وأربعة خيارات ثابتة لا تتغير:</p><p><b>أ</b> الأولى أكبر · <b>ب</b> الثانية أكبر · <b>ج</b> متساويتان · <b>د</b> المعطيات غير كافية.</p></div>
+      <div class="card"><h3>1. احسب إن استطعت</h3><p>إذا كانت القيمتان أعدادًا معلومة فاحسب كلًّا منهما. وحّد الوحدات أولًا: 4 ساعات و10 دقائق = 250 دقيقة.</p></div>
+      <div class="card"><h3>2. بسّط الطرفين معًا</h3><p>يمكنك أن تطرح العدد نفسه من الطرفين، أو تقسمهما على العدد الموجب نفسه، دون أن يتغير الحكم. قارن 3/7 بـ 3/8 دون حساب: البسط واحد، والمقام الأصغر يعطي كسرًا أكبر.</p></div>
+      <div class="card"><h3>3. مع المتغيرات: جرّب أنواعًا مختلفة</h3><p>عوّض بالصفر، وبكسر بين 0 و 1، وبعدد سالب، وبعدد كبير. إذا تغيّر الحكم بين تجربتين فالإجابة «د».</p></div>
+      <div class="card soft"><h3>قاعدة ذهبية</h3><p>إذا كانت القيمتان أعدادًا معلومة لا متغير فيها، فلا يمكن أن تكون الإجابة «المعطيات غير كافية». الحكم هنا دائمًا أ أو ب أو ج.</p></div>
+      <div class="card soft"><h3>فخ شائع</h3><p>لا تختر «د» لأن السؤال يبدو صعبًا. «د» تعني أن الحكم <b>يتغير</b> بحسب القيم، لا أنك لم تستطع الحل.</p></div>
+    </div>
+  </div>
+  <div class="pane" id="c4"><p class="note">لك أكثر من محاولة في كل سؤال، ويظهر لك تلميح بعد كل خطأ.</p><div id="prac-compare"></div></div>
+  <div class="next"><a class="btn ghost" href="#ratio">→ الموضوع السابق</a><a class="btn" href="#activity">إلى النشاط التطبيقي ←</a></div>
+</div></div></section>
+
+<!-- ============ النشاط ============ -->
+<section class="view" id="v-activity"><div class="band"><div class="wrap">
+  <div class="crumb">نشاط تطبيقي · يخدم الهدفين 1 و 2</div>
+  <h1>النشاط التطبيقي</h1>
+  <div class="grid" style="align-items:start">
+    <div class="card">
+      <h2>جولة المقارنات السريعة</h2>
+      <p>احكم على كل مقارنة بلا آلة حاسبة. تُحسب لك الإجابة الصحيحة من المحاولة الأولى، ويمكنك المحاولة مجددًا بعد التلميح.</p>
+      <div id="rounds"></div>
+      <p style="margin-top:14px" aria-live="polite"><b>صحيح من أول محاولة: <span id="rscore">0</span> من <span id="rtotal"></span></b></p>
+      <button class="btn ghost" id="rreset">أعد الجولة</button>
+    </div>
+    <div class="card">
+      <h2>أكمل التناسب</h2>
+      <p>أوجد العدد المجهول ثم اضغط «تحقّق». كل ضغطة على «مسألة جديدة» تولّد أعدادًا مختلفة.</p>
+      <p class="formula" id="prop"></p>
+      <div class="ctrl" style="margin-top:14px"><label>س =<input type="text" inputmode="numeric" id="pans"></label><button class="btn" id="pchk">تحقّق</button><button class="btn ghost" id="pnew">مسألة جديدة</button></div>
+      <div class="fb" id="pfb" role="status"></div>
+      <p style="margin-top:10px" class="note">حللت <span id="pdone">0</span> مسألة بشكل صحيح.</p>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- ============ الاختبار ============ -->
+<section class="view" id="v-quiz"><div class="band"><div class="wrap">
+  <div class="crumb">التقويم · 10 أسئلة · 5 لكل هدف · تُسحب عشوائيًا من بنك من 40 سؤالًا بثلاثة مستويات</div>
+  <h1>اختبر نفسك</h1>
+  <p>أجب بلا آلة حاسبة. في كل محاولة أسئلة مختلفة بترتيب مختلف: سؤالان سهلان وسؤالان متوسطان وسؤال صعب لكل هدف. تظهر نتيجتك لكل هدف ولكل مستوى.</p>
+  <p style="margin-bottom:6px"><b>طريقة الاختبار</b></p>
+  <div class="seg" role="group" aria-label="طريقة الاختبار"><button type="button" data-qm="sim" aria-pressed="true">محاكاة الاختبار</button><button type="button" data-qm="prac" aria-pressed="false">تدريبي</button></div>
+  <p class="note" id="qmnote" style="margin-top:-4px"></p>
+  <div class="row" style="margin-bottom:12px">
+    <label class="check"><input type="checkbox" id="tmode" checked> مع مؤقت: دقيقة لكل سؤال تقريبًا كما في الاختبار الحقيقي</label>
+    <button class="btn ghost" id="newq" type="button">اختبار جديد</button>
+  </div>
+  <p class="note" id="last" aria-live="polite"></p>
+  <div class="timer" id="timer" role="timer" aria-label="الوقت المتبقي">
+    <span>الوقت المتبقي</span><span class="t" id="tleft"></span>
+    <span class="note" id="tdone"></span>
+    <div class="tb"><div id="tbar"></div></div>
+  </div>
+  <div id="quizbox"></div>
+  <div class="row" id="subrow" style="margin-bottom:16px"><button class="btn" id="submit" type="button">سلّم الإجابات واعرض النتيجة</button><span class="note" id="answered" aria-live="polite"></span></div>
+  <div class="card soft" id="result" role="status" style="display:none"></div>
+</div></div></section>
+
+<!-- ============ المراجع ============ -->
+<section class="view" id="v-refs"><div class="band"><div class="wrap">
+  <h1>المراجع والمصادر</h1>
+  <div class="card" style="margin-bottom:16px">
+    <ol style="margin:0;padding-inline-start:20px">
+      <li>هيئة تقويم التعليم والتدريب. <i>الدليل الإرشادي لاختبار القدرات العامة</i>. (مصدر نِسب المجالات وعدد الأقسام والأسئلة والزمن، وصيغة أسئلة المقارنة).</li>
+      <li>هيئة تقويم التعليم والتدريب: الموقع الرسمي. <a href="https://www.etec.gov.sa" rel="noopener">etec.gov.sa</a></li>
+      <li>Mayer, R. E. (2009). <i>Multimedia Learning</i> (2nd ed.). Cambridge University Press. (مرجع المبدأ النظري).</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0">جميع الأسئلة والأمثلة في المنصة من إعداد فريق المشروع على نمط أسئلة الدليل، وليست منقولة منه.</p>
+  </div>
+  <h2>مثال على تقويم مصدر بنموذج RADAR</h2>
+  <p>المصدر المقوَّم: الدليل الإرشادي لاختبار القدرات العامة.</p>
+  <table class="stack">
+    <thead><tr><th>المعيار</th><th>السؤال</th><th>الحكم</th></tr></thead>
+    <tbody>
+      <tr><td>الصلة (Relevance)</td><td>هل يخدم موضوع المنصة؟</td><td>نعم، يحدد مجالات القسم الكمي ونِسبها ويشرح صيغة أسئلة المقارنة.</td></tr>
+      <tr><td>الكاتب (Authority)</td><td>من الجهة المسؤولة؟</td><td>هيئة تقويم التعليم والتدريب، وهي الجهة التي تعدّ الاختبار.</td></tr>
+      <tr><td>التاريخ (Date)</td><td>هل المعلومات حديثة؟</td><td>يُراجَع تاريخ النسخة على موقع الهيئة؛ بعض الرسوم البيانية في أمثلته من بيانات قديمة لكنها للتدريب فقط.</td></tr>
+      <tr><td>الدقة (Accuracy)</td><td>هل يمكن التحقق منه؟</td><td>مصدر أصلي، ويتضمن مفتاح حل للأسئلة التدريبية.</td></tr>
+      <tr><td>الغرض (Reason)</td><td>لماذا نُشر؟</td><td>تعريف المختبرين بالاختبار وتهيئتهم له، لا للتسويق.</td></tr>
+    </tbody>
+  </table>
+</div></div></section>
+
+<!-- ============ عن المشروع ============ -->
+<section class="view" id="v-about"><div class="band"><div class="wrap">
+  <h1>عن المشروع</h1>
+  <div class="grid">
+    <div class="card"><h3>فريق العمل</h3><p>مشروع تعليمي لمقرر <b>الإنترنت والتعليم</b>.</p><p>إعداد الطالبين:<br><b>سعود عبدالمحسن السيد</b><br><b>عبدالله محمد القرني</b></p><p style="margin:0">إشراف: <b>الدكتورة مرام منير خياط</b></p></div>
+    <div class="card"><h3>نموذج التصميم: ADDIE</h3><p><b>التحليل:</b> الفئة والحاجة ووزن المجالات في الدليل. <b>التصميم:</b> الأهداف وخريطة الصفحات. <b>التطوير:</b> المحتوى والحلول المتحركة والمخططات وبنك الأسئلة. <b>التنفيذ:</b> نشر الموقع وتجربته. <b>التقويم:</b> اختبار مرتبط بالأهداف، ثم تحسين الموقع بناءً على نتائج التجربة.</p></div>
+    <div class="card"><h3>المبدأ النظري: ماير للوسائط المتعددة</h3><p><b>التجزئة:</b> كل موضوع مقسّم إلى خطوات قصيرة، والحل المتحرك يعرض خطوة واحدة في كل مرة. <b>الوسائط المتعددة:</b> المخطط والمختبر يجمعان الرسم والنص. <b>الإشارة:</b> لونان ثابتان يميّزان الطرفين، وتمييز الخطوة الحالية في الحل.</p></div>
+  </div>
+</div></div></section>
+</main>
+
+<footer class="band" style="padding-block:20px"><div class="wrap">سُلّم القدرات · مشروع تعليمي لمقرر الإنترنت والتعليم، إعداد سعود عبدالمحسن السيد وعبدالله محمد القرني، بإشراف الدكتورة مرام منير خياط. المنصة للتدريب، وليست جهة رسمية لاختبار القدرات.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const L=['أ','ب','ج','د'];
+const LV={1:'سهل',2:'متوسط',3:'صعب'};
+const CMP=['القيمة الأولى أكبر','القيمة الثانية أكبر','القيمتان متساويتان','المعطيات غير كافية'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- كل الأرقام بالأرقام العربية (٠١٢٣٤٥٦٧٨٩) ---------- */
+const AR='٠١٢٣٤٥٦٧٨٩';
+const FR={'½':'١/٢','⅓':'١/٣','¼':'١/٤','¾':'٣/٤','⅕':'١/٥','⅖':'٢/٥','⅘':'٤/٥','⅙':'١/٦','⅚':'٥/٦','⅜':'٣/٨'};
+const toAr=s=>s.replace(/[½⅓¼¾⅕⅖⅘⅙⅚⅜]/g,c=>FR[c]).replace(/(\d)\.(?=\d)/g,'$1٫').replace(/%/g,'٪').replace(/\d/g,d=>AR[d]);
+const num=s=>parseFloat(String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[٫,]/g,'.'));
+function arabize(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode&&/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)?2:1});
+  let n; while(n=w.nextNode()){const t=toAr(n.nodeValue); if(t!==n.nodeValue)n.nodeValue=t}
+  root.querySelectorAll('[aria-label]').forEach(e=>{const a=e.getAttribute('aria-label'),t=toAr(a);if(t!==a)e.setAttribute('aria-label',t)});
+}
+let pending=false;
+new MutationObserver(()=>{if(pending)return;pending=true;queueMicrotask(()=>{pending=false;arabize(document.body)})}).observe(document.body,{childList:true,subtree:true,characterData:true});
+document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('input[inputmode]'))t.value=toAr(t.value)});
+
+/* ---------- الحفظ في المتصفح (اختياري) ---------- */
+const store={get(k,d){try{const v=localStorage.getItem('sullam-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('sullam-'+k,JSON.stringify(v))}catch(e){}}};
+const prog=store.get('prog',{});
+const ladderNames=['أكتشف','أتعلّم','أتدرّب','أختبر'], ladderKeys=['discover','learn','practice','test'];
+function drawLadder(){
+  const rs=$$('#ladder .sr'); let n=0;
+  ladderKeys.forEach((k,i)=>{const d=!!prog[k]; if(d)n++; rs[i].setAttribute('fill',d?'#c2410c':'url(#g)')});
+  const done=ladderNames.filter((_,i)=>prog[ladderKeys[i]]);
+  $('#ladder').setAttribute('aria-label','سُلّم تقدّمك: أنهيت '+n+' من 4 درجات'+(done.length?' ('+done.join('، ')+')':''));
+  $('#lprog').textContent=n?`تقدّمك: أنهيت ${n} من 4 درجات، والدرجات المضيئة هي ما أنجزته.`:'تضيء درجات السُلّم كلما أنجزت خطوة.';
+}
+function mark(k){if(!prog[k]){prog[k]=1;store.set('prog',prog);drawLadder()}}
+
+/* ---------- التنقل عبر الهاش ---------- */
+const views=['home','ratio','compare','activity','quiz','refs','about'];
+function route(){
+  const h=location.hash.slice(1); const v=views.includes(h)?h:'home';
+  $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+  $$('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  if(v==='ratio'||v==='compare')mark('discover');
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+$('#skip').addEventListener('click',e=>{e.preventDefault();const h=$('.view.on h1');if(h){h.tabIndex=-1;h.focus()}});
+const setHH=()=>document.documentElement.style.setProperty('--hh',$('header').offsetHeight+'px');
+addEventListener('resize',setHH); setHH();
+
+/* ---------- التبويبات (بالفأرة ولوحة المفاتيح) ---------- */
+$$('.tabs').forEach(t=>{
+  const btns=[...t.querySelectorAll('.tab')];
+  btns.forEach(b=>{const p=document.getElementById(b.dataset.p);b.id='tab-'+b.dataset.p;b.setAttribute('aria-controls',b.dataset.p);p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',b.id);p.tabIndex=0});
+  const show=(id,focus)=>btns.forEach(b=>{const on=b.dataset.p===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.dataset.p).classList.toggle('on',on);if(on&&focus)b.focus()});
+  btns.forEach((b,i)=>{
+    b.addEventListener('click',()=>{show(b.dataset.p);if(b.textContent.trim()==='أتعلّم')mark('learn')});
+    b.addEventListener('keydown',e=>{
+      const k={ArrowLeft:i+1,ArrowRight:i-1,Home:0,End:btns.length-1}[e.key];
+      if(k===undefined)return; e.preventDefault();
+      const j=(k+btns.length)%btns.length; show(btns[j].dataset.p,true); if(btns[j].textContent.trim()==='أتعلّم')mark('learn');
+    });
+  });
+  show(btns[0].dataset.p);
+});
+$$('[data-reveal]').forEach(b=>b.addEventListener('click',()=>{const r=document.getElementById(b.dataset.reveal);r.classList.add('on');r.tabIndex=-1;b.remove();r.focus()}));
+
+/* ---------- مشغّل الحل خطوة بخطوة ---------- */
+$$('[data-player]').forEach(p=>{
+  const btn=p.querySelector('[data-play]'), items=[...p.querySelectorAll('li')]; let timer=null;
+  btn.addEventListener('click',()=>{
+    clearInterval(timer); items.forEach(li=>li.classList.remove('on','cur'));
+    let i=0; const step=()=>{items.forEach(li=>li.classList.remove('cur')); items[i].classList.add('on','cur'); i++; if(i>=items.length){clearInterval(timer);btn.textContent='أعد التشغيل'}};
+    if(reduce){items.forEach(li=>li.classList.add('on'));btn.textContent='أعد التشغيل';return}
+    btn.textContent='جارٍ التشغيل…'; step(); timer=setInterval(step,1800);
+  });
+});
+
+/* ---------- مكوّن الأسئلة: اختيار من متعدد أو مقارنة ---------- */
+/* retry: يسمح بمحاولات متعددة مع تلميح (للتدريب والنشاط). بدونه محاولة واحدة (للاختبار). */
+function mcq(box,list,onAnswer,opt={}){
+  box.innerHTML=list.map((q,i)=>{
+    const opts=q.c?CMP:q.o;
+    const head=q.c?`<div class="cmp"><div><small>القيمة الأولى</small><b>${q.c[0]}</b></div><div><small>القيمة الثانية</small><b>${q.c[1]}</b></div></div>`:'';
+    const lv=q.l?`<span class="tag lv">${LV[q.l]}</span>`:'';
+    return `<div class="q" data-i="${i}" role="group" aria-label="السؤال ${i+1}">${lv}<div class="stem">${i+1}. ${q.s}</div>${head}<div class="opts">${opts.map((o,j)=>`<button class="opt" data-j="${j}">${L[j]}) ${o}</button>`).join('')}</div><div class="fb" role="status"></div></div>`;
+  }).join('');
+  box.querySelectorAll('.q').forEach(el=>{
+    const q=list[+el.dataset.i]; let tries=0;
+    const fb=el.querySelector('.fb');
+    el.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+      if(opt.defer){ /* محاكاة: يُحفظ الاختيار ويمكن تغييره، ولا يظهر الحل حتى التسليم */
+        el.querySelectorAll('.opt').forEach(x=>{x.classList.toggle('pick',x===b);x.setAttribute('aria-pressed',x===b)});
+        el.dataset.pick=b.dataset.j; opt.onPick&&opt.onPick(); return;
+      }
+      tries++; const right=+b.dataset.j===q.a;
+      if(!right&&opt.retry){
+        b.disabled=true; b.classList.add('no');
+        fb.className='fb no'; fb.innerHTML='<b>ليست هذه. حاول مرة أخرى.</b> <span>تلميح: '+(q.h||'راجع تبويب «أتعلّم» ثم أعد التفكير.')+'</span>';
+        return;
+      }
+      el.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.j===q.a)x.classList.add('ok')});
+      if(!right)b.classList.add('no');
+      fb.className='fb '+(right?'ok':'no');
+      fb.innerHTML=(right?(tries>1?'<b>صحيح الآن.</b> ':'<b>إجابة صحيحة.</b> '):'<b>ليست هذه.</b> ')+'<span>'+q.e+'</span>';
+      onAnswer&&onAnswer(q,right&&tries===1);
+    }));
+  });
+}
+
+mcq($('#prac-ratio'),[
+  {s:'إذا كان ثمن 5 كتب 35 ريالًا، فكم ثمن 8 كتب؟',o:['40','48','56','63'],a:2,h:'ابدأ بثمن الكتاب الواحد.',e:'ثمن الكتاب الواحد 35 ÷ 5 = 7 ريالات، إذن 8 × 7 = 56.'},
+  {s:'ما أبسط صورة للنسبة 12 : 18؟',o:['3 : 2','4 : 6','3 : 4','2 : 3'],a:3,h:'ابحث عن أكبر عدد يقسم 12 و 18 معًا، وانتبه للترتيب.',e:'نقسم الطرفين على 6 فنحصل على 2 : 3. النسبة 4 : 6 مكافئة لكنها ليست في أبسط صورة، و 3 : 2 مقلوبة.'},
+  {s:'سعر حقيبة 80 ريالًا وعليها خصم 25%. كم تدفع؟',o:['20','55','60','65'],a:2,h:'الخصم ربع السعر، والمطلوب ما تدفعه بعد الخصم.',e:'الخصم 25% يعني أنك تدفع 75%. ربع 80 هو 20، إذن 80 − 20 = 60. الخيار 20 هو مقدار الخصم لا المبلغ المدفوع.'}
+],()=>mark('practice'),{retry:true});
+mcq($('#prac-compare'),[
+  {s:'قارن بين القيمتين:',c:['⅓ من 27','¼ من 32'],a:0,h:'احسب كل قيمة على حدة.',e:'⅓ من 27 = 9، و ¼ من 32 = 8، إذن الأولى أكبر.'},
+  {s:'قارن بين القيمتين:',c:['½ ساعة','35 دقيقة'],a:1,h:'حوّل الساعة إلى دقائق أولًا.',e:'نصف ساعة = 30 دقيقة، وهي أقل من 35، إذن الثانية أكبر. وحّد الوحدات دائمًا قبل المقارنة.'},
+  {s:'إذا كان س عددًا سالبًا، فقارن بين:',c:['س<sup>3</sup>','0'],a:1,h:'ما إشارة حاصل ضرب ثلاثة أعداد سالبة؟',e:'مكعب العدد السالب سالب دائمًا، مثل (−2)<sup>3</sup> = −8، فهو أصغر من الصفر في كل الحالات. لذلك الحكم ثابت والإجابة ليست «د».'}
+],()=>mark('practice'),{retry:true});
+
+/* ---------- مخطط تقسيم كمية بنسبة ---------- */
+const c1='#2f2fa2', c2='#c2410c';
+function drawRatio(){
+  const a=Math.max(1,Math.min(12,Math.round(num($('#ra').value))||1)), b=Math.max(1,Math.min(12,Math.round(num($('#rb').value))||1)), t=Math.max(1,num($('#rt').value)||1);
+  const part=t/(a+b), A=+(part*a).toFixed(2), B=+(part*b).toFixed(2), p=+part.toFixed(2);
+  $('#bars').innerHTML=`<div style="flex-grow:${a};background:${c1}">${A}</div><div style="flex-grow:${b};background:${c2}">${B}</div>`;
+  $('#parts').innerHTML=Array.from({length:a+b},(_,i)=>`<span style="background:${i<a?c1:c2};opacity:.55"></span>`).join('');
+  $('#legend').innerHTML=`<span><i style="background:${c1}"></i>الطرف الأول: ${a} أجزاء = ${A}</span><span><i style="background:${c2}"></i>الطرف الثاني: ${b} أجزاء = ${B}</span>`;
+  $('#explain').textContent=`مجموع الأجزاء ${a} + ${b} = ${a+b}. قيمة الجزء الواحد ${t} ÷ ${a+b} = ${p}. ثم نضرب: ${a} × ${p} = ${A}، و ${b} × ${p} = ${B}.`;
+}
+['#ra','#rb','#rt'].forEach(s=>$(s).addEventListener('input',drawRatio)); drawRatio();
+
+/* ---------- مختبر المقارنة ---------- */
+const labs=[
+  {n:'س مقابل مربّع س',a:'س',b:'س<sup>2</sup>',fa:x=>x,fb:x=>x*x},
+  {n:'2س مقابل س + 2',a:'2س',b:'س + 2',fa:x=>2*x,fb:x=>x+2},
+  {n:'س مقابل مكعّب س',a:'س',b:'س<sup>3</sup>',fa:x=>x,fb:x=>x**3},
+  {n:'س + 3 مقابل س + 1',a:'س + 3',b:'س + 1',fa:x=>x+3,fb:x=>x+1}
+];
+$('#lsel').innerHTML=labs.map((l,i)=>`<option value="${i}">${l.n}</option>`).join('');
+let seen=new Set();
+const fmt=v=>{const r=Math.round(v*1000)/1000;return String(r).replace('-','−')};
+function drawLab(){
+  const l=labs[+$('#lsel').value], x=+$('#lr').value, A=l.fa(x), B=l.fb(x);
+  const k=Math.abs(A-B)<1e-9?2:(A>B?0:1); seen.add(k);
+  $('#lx').textContent=fmt(x); $('#la').innerHTML=l.a; $('#lb').innerHTML=l.b;
+  $('#lva').textContent=fmt(A); $('#lvb').textContent=fmt(B);
+  $('#lr').setAttribute('aria-valuetext',fmt(x));
+  $('#lver').textContent='الحكم عند هذه القيمة: '+CMP[k];
+  $('#lseen').innerHTML=[0,1,2].map(i=>`<span class="${seen.has(i)?'on':''}">${seen.has(i)?'✓ ':''}${CMP[i]}</span>`).join('');
+  $('#lconc').innerHTML=seen.size>1?'<b>ظهر أكثر من حكم لهذه المقارنة، إذن الإجابة: المعطيات غير كافية.</b>':'حتى الآن حكم واحد فقط. جرّب الصفر، وكسرًا، وعددًا سالبًا قبل أن تقرر.';
+}
+$('#lsel').addEventListener('change',()=>{seen=new Set();drawLab()});
+$('#lr').addEventListener('input',drawLab); drawLab();
+
+/* ---------- جولة المقارنات السريعة ---------- */
+const rounds=[
+  {c:['30% من 50','50% من 30'],a:2,h:'احسب الطرفين، أو تذكّر أن أ% من ب = ب% من أ.',e:'كلاهما 15، لأن أ% من ب = ب% من أ.'},
+  {c:['ساعتان ونصف','140 دقيقة'],a:0,h:'كم دقيقة في ساعتين ونصف؟',e:'ساعتان ونصف = 150 دقيقة، وهي أكبر من 140.'},
+  {c:['¾','0.7'],a:0,h:'اكتب ¾ عددًا عشريًا.',e:'¾ = 0.75، وهي أكبر من 0.7.'},
+  {c:['س (عدد حقيقي)','س + 1'],a:1,h:'هل يتغير الحكم إذا جرّبت قيمًا مختلفة لـ س؟',e:'إضافة 1 تجعل الثانية أكبر دائمًا مهما كانت س.'},
+  {c:['⅖ من 60','⅜ من 64'],a:2,h:'اقسم على المقام ثم اضرب في البسط.',e:'⅖ من 60 = 24، و ⅜ من 64 = 24.'},
+  {c:['1 ÷ س (س موجب)','س'],a:3,h:'جرّب س = ½ ثم س = 2.',e:'عند س = ½: الأولى 2 أكبر. عند س = 2: الأولى ½ أصغر. الحكم يتغير.'},
+  {c:['متوسط 5 و 9 و 13','8'],a:0,h:'المتوسط = المجموع ÷ العدد.',e:'المتوسط (5 + 9 + 13) ÷ 3 = 9، وهو أكبر من 8.'},
+  {c:['0.2 × 0.3','0.6'],a:1,h:'ضرب كسرين أصغر من 1 يعطي عددًا أصغر من كليهما.',e:'0.2 × 0.3 = 0.06، وهي أصغر من 0.6.'}
+];
+let rs=0;
+function buildRounds(){
+  rs=0; $('#rscore').textContent=0; $('#rtotal').textContent=rounds.length;
+  mcq($('#rounds'),rounds.map(r=>({...r,s:'قارن:'})),(q,first)=>{if(first){rs++;$('#rscore').textContent=rs}},{retry:true});
+}
+$('#rreset').addEventListener('click',buildRounds); buildRounds();
+
+/* ---------- إكمال التناسب ---------- */
+let cur=null, solved=0;
+const rnd=(m,n)=>m+Math.floor(Math.random()*(n-m+1));
+function newProp(){
+  const a=rnd(2,9), b=rnd(2,9), k=rnd(2,6);
+  cur={a,b,c:a*k,x:b*k};
+  $('#prop').textContent=`${a} / ${b} = ${cur.c} / س`;
+  $('#pans').value=''; $('#pfb').className='fb'; $('#pfb').innerHTML='';
+}
+$('#pchk').addEventListener('click',()=>{
+  const fb=$('#pfb');
+  if($('#pans').value===''){fb.className='fb no';fb.innerHTML='<span>اكتب عددًا أولًا.</span>';return}
+  const k=cur.c/cur.a;
+  if(num($('#pans').value)===cur.x){solved++;$('#pdone').textContent=solved;fb.className='fb ok';fb.innerHTML=`<b>صحيح.</b> <span>${cur.c} ÷ ${cur.a} = ${k}، إذن س = ${cur.b} × ${k} = ${cur.x}.</span>`}
+  else{fb.className='fb no';fb.innerHTML=`<b>حاول مرة أخرى.</b> <span>تلميح: بكم ضُرب ${cur.a} ليصبح ${cur.c}؟ اضرب ${cur.b} في العدد نفسه.</span>`}
+});
+$('#pans').addEventListener('keydown',e=>{if(e.key==='Enter')$('#pchk').click()});
+$('#pnew').addEventListener('click',newProp); newProp();
+
+/* ---------- بنك أسئلة الاختبار (20 لكل هدف، بثلاثة مستويات: 1 سهل، 2 متوسط، 3 صعب) ---------- */
+const bank1=[
+  {l:1,s:'نسبة عدد الأولاد إلى عدد البنات في فصل 3 : 5، وعدد البنات 40. كم عدد الأولاد؟',o:['15','24','30','64'],a:1,e:'الجزء = 40 ÷ 5 = 8، إذن الأولاد 3 × 8 = 24.'},
+  {l:1,s:'قُسم مبلغ 90 ريالًا بين أحمد وخالد بنسبة 4 : 5. كم نصيب خالد؟',o:['36','40','45','50'],a:3,e:'مجموع الأجزاء 9، والجزء = 90 ÷ 9 = 10، إذن نصيب خالد 5 × 10 = 50.'},
+  {l:1,s:'إذا كان 3 : س = 12 : 20، فما قيمة س؟',o:['4','5','8','80'],a:1,e:'بالضرب التبادلي: 12 × س = 3 × 20 = 60، إذن س = 5.'},
+  {l:1,s:'يُخلط عصير مركّز بالماء بنسبة 2 : 7. إذا كان المزيج كله 36 لترًا، فكم لترًا من العصير المركّز؟',o:['4','8','14','28'],a:1,e:'مجموع الأجزاء 9، والجزء = 36 ÷ 9 = 4، إذن العصير 2 × 4 = 8 لترات.'},
+  {l:1,s:'ما قيمة 20% من 150؟',o:['15','20','30','35'],a:2,e:'10% من 150 = 15، إذن 20% = 2 × 15 = 30.'},
+  {l:1,s:'إذا كان ثمن 4 أقلام 12 ريالًا، فكم ثمن 10 أقلام؟',o:['24','30','36','40'],a:1,e:'ثمن القلم الواحد 12 ÷ 4 = 3 ريالات، إذن 10 × 3 = 30.'},
+  {l:2,s:'اشترى طالب 20 دفترًا بسعر 4 ريالات للدفتر، مع خصم 15% من المبلغ الإجمالي. كم دفع؟',o:['65','68','72','76'],a:1,e:'الإجمالي 80 ريالًا. 10% منه 8، و 5% منه 4، فالخصم 12. إذن 80 − 12 = 68.'},
+  {l:2,s:'6 عمال ينجزون عملًا في 10 أيام. في كم يومًا ينجزه 15 عاملًا بالكفاءة نفسها؟',o:['4','5','6','25'],a:0,e:'تناسب عكسي: 6 × 10 = 60، و 60 ÷ 15 = 4 أيام. الناتج يجب أن يصغر، فالخيار 25 مستبعد فورًا.'},
+  {l:2,s:'خريطة مقياس رسمها 1 : 50000. المسافة بين مدينتين عليها 4 سم. كم كيلومترًا المسافة الحقيقية؟',o:['0.2','2','20','200'],a:1,e:'4 × 50000 = 200000 سم = 2000 متر = 2 كم.'},
+  {l:2,s:'ارتفع سعر كتاب من 80 ريالًا إلى 100 ريال. ما نسبة الزيادة؟',o:['20%','25%','80%','125%'],a:1,e:'الزيادة 20 ريالًا، ونسبتها إلى السعر الأصلي 20 ÷ 80 = ¼ = 25%. الخيار 20% خطأ لأنه يقسم على السعر الجديد.'},
+  {l:2,s:'سيارة تقطع 180 كم باستهلاك 15 لترًا من الوقود. كم لترًا تحتاج لقطع 300 كم؟',o:['20','25','30','36'],a:1,e:'تقطع السيارة 180 ÷ 15 = 12 كم لكل لتر، إذن 300 ÷ 12 = 25 لترًا.'},
+  {l:2,s:'ما قيمة 30% من 40% من 500؟',o:['60','70','120','350'],a:0,e:'40% من 500 = 200، و 30% من 200 = 60.'},
+  {l:2,s:'نسبة عمر أب إلى عمر ابنه 7 : 2، ومجموع عمريهما 54 سنة. كم عمر الابن؟',o:['10','12','14','42'],a:1,e:'مجموع الأجزاء 9، والجزء = 54 ÷ 9 = 6، إذن عمر الابن 2 × 6 = 12 سنة. أما 42 فهو عمر الأب.'},
+  {l:2,s:'صنبور يملأ خزانًا في 6 ساعات. إذا فُتحت 3 صنابير مثله معًا، ففي كم ساعة يمتلئ الخزان؟',o:['2','3','9','18'],a:0,e:'تناسب عكسي: كلما زاد عدد الصنابير قل الزمن. 6 ÷ 3 = 2 ساعة. الخيار 18 ناتج عن الضرب بدل القسمة.'},
+  {l:3,s:'باع تاجر سلعة بـ 150 ريالًا فربح 25% من سعر الشراء. كم كان سعر الشراء؟',o:['112.5','120','125','175'],a:1,e:'سعر البيع = 125% من سعر الشراء، أي 5/4 منه. إذن الشراء = 150 × 4 ÷ 5 = 120. أما 112.5 فهي 150 ناقص 25% منها، وهذا خطأ شائع لأن الربح محسوب من سعر الشراء لا البيع.'},
+  {l:3,s:'8 آلات تنتج 480 قطعة في ساعة. كم قطعة تنتجها 5 آلات في ساعتين بالمعدل نفسه؟',o:['300','600','750','960'],a:1,e:'الآلة الواحدة تنتج 480 ÷ 8 = 60 قطعة في الساعة، إذن 5 × 60 × 2 = 600.'},
+  {l:3,s:'زاد سعر سلعة 20%، ثم خُفّض السعر الجديد 20%. كيف أصبح سعرها النهائي مقارنة بسعرها الأصلي؟',o:['يساوي الأصلي','أقل بـ 4%','أكثر بـ 4%','أقل بـ 2%'],a:1,e:'افترض السعر 100: بعد الزيادة 120، و 20% من 120 = 24، فيصبح 96. إذن أقل من الأصلي بـ 4%، لأن التخفيض حُسب من سعر أكبر.'},
+  {l:3,s:'إذا كانت نسبة س إلى ص 2 : 3، ونسبة ص إلى ع 4 : 5، فما نسبة س إلى ع؟',o:['2 : 5','8 : 15','6 : 5','3 : 4'],a:1,e:'نوحّد ص في النسبتين: اضرب الأولى في 4 فتصبح 8 : 12، والثانية في 3 فتصبح 12 : 15. إذن س : ع = 8 : 15.'},
+  {l:3,s:'إذا كان 50% من س يساوي 20% من ص، فما نسبة س إلى ص؟',o:['5 : 2','2 : 5','1 : 4','2 : 3'],a:1,e:'½ س = ⅕ ص، فاضرب الطرفين في 10: 5س = 2ص، إذن س/ص = 2/5. الخيار 5 : 2 هو النسبة مقلوبة.'},
+  {l:3,s:'خُصم 30% من سعر جهاز فأصبح 210 ريالات. كم كان سعره الأصلي؟',o:['240','273','280','300'],a:3,e:'210 ريالًا تمثل 70% من السعر الأصلي، فـ 10% = 30، والسعر الأصلي 300. أما 273 فناتجة عن إضافة 30% إلى 210، وهذا خطأ لأن الخصم محسوب من السعر الأصلي.'}
+].map(q=>({...q,g:1}));
+const bank2=[
+  {l:1,s:'قارن بين القيمتين:',c:['40% من 75','75% من 40'],a:2,e:'كلاهما 30، لأن أ% من ب = ب% من أ.'},
+  {l:1,s:'قارن بين القيمتين:',c:['3 ساعات وربع','200 دقيقة'],a:1,e:'3 ساعات وربع = 180 + 15 = 195 دقيقة، وهي أقل من 200.'},
+  {l:1,s:'قارن بين القيمتين:',c:['⅔ من 45','¾ من 40'],a:2,e:'⅔ من 45 = 30، و ¾ من 40 = 30.'},
+  {l:1,s:'قارن بين القيمتين:',c:['0.3 × 0.3','0.3'],a:1,e:'0.3 × 0.3 = 0.09، وهي أصغر من 0.3.'},
+  {l:1,s:'قارن بين القيمتين:',c:['2<sup>5</sup>','5<sup>2</sup>'],a:0,e:'2 مرفوعة للقوة 5 = 32، و 5 تربيع = 25، إذن الأولى أكبر.'},
+  {l:1,s:'قارن بين القيمتين:',c:['25% من 80','20'],a:2,e:'25% هي الربع، وربع 80 = 20، إذن القيمتان متساويتان.'},
+  {l:1,s:'قارن بين القيمتين:',c:['0.45','0.5'],a:1,e:'0.5 = 0.50، وهي أكبر من 0.45. قارن الخانات من اليسار بعد توحيد عددها.'},
+  {l:2,s:'إذا كان س عددًا حقيقيًا، فقارن بين:',c:['2س','س + 2'],a:3,e:'عند س = 3: الأولى 6 والثانية 5. عند س = 0: الأولى 0 والثانية 2. الحكم يتغير، إذن المعطيات غير كافية.'},
+  {l:2,s:'قارن بين القيمتين:',c:['⅚','0.8'],a:0,e:'⅚ تقريبًا 0.83، وهي أكبر من 0.8. أو قارن ⅚ بـ ⅘: المسافة إلى الواحد ⅙ أصغر من ⅕، فالأولى أكبر.'},
+  {l:2,s:'إذا كان س عددًا سالبًا، فقارن بين:',c:['س<sup>2</sup>','س'],a:0,e:'مربع العدد السالب موجب، والموجب أكبر من أي عدد سالب.'},
+  {l:2,s:'قارن بين القيمتين:',c:['√49 + √16','√65'],a:0,e:'√49 = 7 و √16 = 4، فالمجموع 11. أما √65 فأقل من √81 = 9، إذن الأولى أكبر.'},
+  {l:2,s:'إذا كان س أكبر من 1، فقارن بين:',c:['س<sup>2</sup>','س<sup>3</sup>'],a:1,e:'عندما يكون س أكبر من 1، فكل ضرب إضافي في س يكبّر العدد، مثل س = 2: المربع 4 والمكعب 8.'},
+  {l:2,s:'للأعداد 10، 20، 30، 40، قارن بين:',c:['المتوسط','الوسيط'],a:2,e:'المتوسط 100 ÷ 4 = 25، والوسيط متوسط العددين الأوسطين (20 + 30) ÷ 2 = 25.'},
+  {l:2,s:'قارن بين القيمتين:',c:['7/8','8/9'],a:1,e:'الكسر 7/8 ينقصه ⅛ ليصل إلى الواحد، و 8/9 ينقصه 1/9 فقط، وهو أقل. إذن 8/9 أقرب إلى الواحد وأكبر.'},
+  {l:2,s:'قارن بين القيمتين:',c:['(−3)<sup>2</sup>','−3<sup>2</sup>'],a:0,e:'(−3)<sup>2</sup> = 9 لأن الأس يشمل الإشارة داخل القوس. أما −3<sup>2</sup> فالأس يخص 3 وحدها، فتساوي −9. إذن الأولى أكبر.'},
+  {l:3,s:'أ و ب عددان موجبان مجموعهما 10، فقارن بين:',c:['أ','ب'],a:3,e:'قد يكون أ = 7 و ب = 3 فالأولى أكبر، وقد يكون أ = 2 و ب = 8 فالثانية أكبر. الحكم يتغير.'},
+  {l:3,s:'إذا كان س عددًا حقيقيًا، فقارن بين:',c:['س<sup>2</sup>','2س'],a:3,e:'عند س = 1: الأولى 1 والثانية 2. عند س = 3: الأولى 9 والثانية 6. الحكم يتغير، إذن المعطيات غير كافية.'},
+  {l:3,s:'إذا كان س بين 0 و 1، فقارن بين:',c:['1 ÷ س','س'],a:0,e:'عندما يكون س بين 0 و 1، يكون 1 ÷ س أكبر من 1، و س أصغر من 1. مثال: س = ½ يعطي 2 مقابل ½. الحكم ثابت، فالأولى أكبر.'},
+  {l:3,s:'إذا كان ص عددًا صحيحًا موجبًا، فقارن بين:',c:['ص + ص','ص × ص'],a:3,e:'عند ص = 1: الأولى 2 والثانية 1. عند ص = 3: الأولى 6 والثانية 9. الحكم يتغير. لا تكتفِ بتجربة واحدة حتى مع الأعداد الصحيحة.'},
+  {l:3,s:'سعر قميص 100 ريال. قارن بين سعره بعد:',c:['خصم 10% ثم خصم 10%','خصم 20%'],a:0,e:'بعد خصم 10% يصبح 90، ثم 10% من 90 = 9، فيصبح 81. أما خصم 20% فيجعله 80. إذن الأولى أكبر، لأن الخصم الثاني حُسب من سعر أقل.'}
+].map(q=>({...q,g:2}));
+
+/* ---------- الاختبار: محاكاة (الحلول في النهاية) أو تدريبي (الحل فورًا) ---------- */
+const PER=5, SEC=60, MIX={1:2,2:2,3:1};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const draw=b=>[1,2,3].flatMap(l=>shuffle(b.filter(q=>q.l===l)).slice(0,MIX[l]));
+const names={1:'الهدف 1: النسبة والتناسب والنسبة المئوية',2:'الهدف 2: أسئلة المقارنة'};
+const qmText={sim:'محاكاة: تختار إجابتك ويمكنك تغييرها، ولا تظهر الحلول إلا بعد التسليم أو انتهاء الوقت، كما في الاختبار الحقيقي.',prac:'تدريبي: يظهر الحل وشرحه فور اختيارك لكل سؤال.'};
+let qmode=store.get('qmode','sim');
+let qset=[], res, tick=null, total=0, left=0;
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function showLast(){
+  const l=store.get('last',null), b=store.get('best',null);
+  $('#last').textContent=l?`آخر محاولة: ${l.t} من ${l.of} (الهدف 1: ${l.g1}، الهدف 2: ${l.g2})${l.timed?'، بمؤقت':''}${l.sim?'، محاكاة':''}. أفضل نتيجة: ${b?b.t:l.t} من ${l.of}.`:'';
+}
+function renderTimer(){
+  $('#tleft').textContent=mmss(Math.max(left,0));
+  $('#tbar').style.width=(total?left/total*100:0)+'%';
+  $('#timer').classList.toggle('low',left<=60);
+}
+function countPicked(){
+  const n=$$('#quizbox .q[data-pick]').length;
+  $('#answered').textContent=`أجبت عن ${n} من ${qset.length}`+(n<qset.length?'. السؤال الذي لا تجيب عنه يُحسب خطأ.':'.');
+}
+function buildQuiz(){
+  clearInterval(tick);
+  $$('[data-qm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.qm===qmode));
+  $('#qmnote').textContent=qmText[qmode];
+  qset=shuffle([...draw(bank1),...draw(bank2)]).map(q=>{
+    if(q.c)return q;
+    const perm=shuffle([0,1,2,3]);
+    return {...q,o:perm.map(i=>q.o[i]),a:perm.indexOf(q.a)};
+  });
+  res={1:0,2:0,n:0,done:false,sim:qmode==='sim'};
+  $('#result').style.display='none'; $('#tdone').textContent='';
+  if(res.sim){
+    mcq($('#quizbox'),qset,null,{defer:true,onPick:countPicked});
+    $('#subrow').style.display=''; countPicked();
+  }else{
+    $('#subrow').style.display='none';
+    mcq($('#quizbox'),qset,(q,right)=>{ if(right)res[q.g]++; res.n++; if(res.n===qset.length)finish(false); });
+  }
+  const timed=$('#tmode').checked;
+  $('#timer').style.display=timed?'':'none';
+  if(timed){
+    total=left=qset.length*SEC; renderTimer();
+    tick=setInterval(()=>{left--;renderTimer();if(left===60)$('#tdone').textContent='بقيت دقيقة واحدة';if(left<=0)finish(true)},1000);
+  }
+  showLast();
+}
+function reveal(el,q,pick,timeout){
+  el.querySelectorAll('.opt').forEach(x=>{x.disabled=true;x.classList.remove('pick');x.removeAttribute('aria-pressed');if(+x.dataset.j===q.a)x.classList.add('ok')});
+  const fb=el.querySelector('.fb'), right=pick===q.a;
+  if(pick!==null&&!right)el.querySelector(`.opt[data-j="${pick}"]`).classList.add('no');
+  fb.className='fb '+(right?'ok':'no');
+  fb.innerHTML=(pick===null?(timeout?'<b>انتهى الوقت قبل الإجابة.</b> ':'<b>لم تُجب عن هذا السؤال.</b> '):right?'<b>إجابة صحيحة.</b> ':'<b>ليست هذه.</b> ')+'<span>'+q.e+'</span>';
+}
+function finish(timeout){
+  if(res.done)return; res.done=true; clearInterval(tick);
+  $('#subrow').style.display='none';
+  res.lv={1:[0,0],2:[0,0],3:[0,0]};
+  $$('#quizbox .q').forEach(el=>{
+    const q=qset[+el.dataset.i];
+    if(el.querySelector('.opt:not(:disabled)')){ /* لم يُكشف بعد: محاكاة، أو سؤال لم يُجب في الوضع التدريبي */
+      const pick=el.dataset.pick===undefined?null:+el.dataset.pick;
+      reveal(el,q,pick,timeout);
+      if(res.sim&&pick===q.a)res[q.g]++;
+    }
+    const ok=el.querySelector('.opt.ok')&&!el.querySelector('.opt.no')&&!el.querySelector('.fb').textContent.startsWith('انتهى')&&!el.querySelector('.fb').textContent.startsWith('لم');
+    res.lv[q.l][1]++; if(ok)res.lv[q.l][0]++;
+  });
+  const used=$('#tmode').checked?total-Math.max(left,0):0;
+  showResult(timeout,used);
+}
+function showResult(timeout,used){
+  const t=res[1]+res[2], of=qset.length, pass=Math.ceil(PER*0.8);
+  const line=g=>{const ok=res[g]>=pass;return `<div style="margin-bottom:14px"><b>${names[g]}</b>: ${res[g]} من ${PER} · ${ok?'✓ تحقق الهدف':'✗ لم يتحقق بعد'}<div class="meter"><div style="width:${res[g]/PER*100}%;background:${ok?'var(--ok)':'var(--acc)'}"></div></div>${ok?'':`<a href="#${g===1?'ratio':'compare'}">راجع الموضوع ${g===1?'الأول':'الثاني'} ثم أعد الاختبار</a>`}</div>`};
+  const lv=[1,2,3].map(l=>`${LV[l]}: ${res.lv[l][0]} من ${res.lv[l][1]}`).join(' · ');
+  const timeTxt=timeout?'انتهى الوقت قبل إكمال الأسئلة؛ تدرّب على تقدير الإجابة وتجاوز السؤال الصعب.':(used?`أنهيت في ${mmss(used)} من أصل ${mmss(total)}.`:'');
+  const r=$('#result');
+  r.innerHTML=`<h2>نتيجتك</h2><div class="score">${t} / ${of}</div><p style="margin-top:10px">${t===of?'أداء كامل، أنت جاهز لهاتين المهارتين.':t>=8?'أداء جيد، راجع ما أخطأت فيه.':'تحتاج إلى مراجعة، والتوصية أسفل كل هدف.'} ${timeTxt}</p><p><b>حسب المستوى:</b> ${lv}</p>${line(1)}${line(2)}${res.sim?'<p class="note">الحلول وشرحها ظاهرة الآن تحت كل سؤال.</p>':''}<button class="btn" id="again">اختبار جديد بأسئلة مختلفة</button>`;
+  r.style.display='block'; r.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  $('#again').addEventListener('click',()=>{buildQuiz();$('#quizbox').scrollIntoView({block:'start'})});
+  const last={t,of,g1:res[1],g2:res[2],timed:$('#tmode').checked,sim:res.sim};
+  store.set('last',last); const b=store.get('best',null); if(!b||t>b.t)store.set('best',last);
+  mark('test'); showLast();
+}
+$('#submit').addEventListener('click',()=>finish(false));
+$$('[data-qm]').forEach(b=>b.addEventListener('click',()=>{qmode=b.dataset.qm;store.set('qmode',qmode);buildQuiz()}));
+$('#newq').addEventListener('click',buildQuiz);
+$('#tmode').addEventListener('change',buildQuiz);
+buildQuiz();
+
+/* ---------- الفيديو: يُضمَّن في الصفحة، ويُفتح على يوتيوب إن مُنع التضمين ---------- */
+const canEmbed=(()=>{try{return window.top===window.self}catch(e){return false}})();
+$$('[data-yt]').forEach(v=>{
+  const id=v.dataset.yt, box=v.querySelector('.vbox'), title=v.querySelector('h3').textContent;
+  if(canEmbed){
+    box.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="${title}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  }else{
+    box.innerHTML=`<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">شغّل الفيديو على يوتيوب</a>`;
+  }
+});
+
+/* ---------- المسار ---------- */
+const tracks={
+  sci:'<b>المسار العلمي:</b> القسم الكمي 45% من اختبارك، والحساب وحده 23%. أتقن الموضوعين هنا أولًا، ثم انتقل إلى الهندسة (10%) وتفسير البيانات (8%) والجبر (4%).',
+  lit:'<b>المسار النظري:</b> القسم الكمي 25% من اختبارك، والحساب وحده 13%، أي أكثر من نصف القسم الكمي. لذلك النسبة والتناسب والنسبة المئوية أولويتك الأولى. ولا يوجد جبر في مسارك.'
+};
+function setTrack(tr){
+  $$('[data-tr]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tr===tr));
+  $('#trinfo').innerHTML=tracks[tr];
+  $$('#wtable [data-c]').forEach(c=>c.classList.toggle('hl',c.dataset.c===tr));
+  store.set('track',tr);
+}
+$$('[data-tr]').forEach(b=>b.addEventListener('click',()=>setTrack(b.dataset.tr)));
+setTrack(store.get('track','sci'));
+
+drawLadder();
+route();
+arabize(document.body); document.title=toAr(document.title);
+}
+</script>
+</body>
+</html>
